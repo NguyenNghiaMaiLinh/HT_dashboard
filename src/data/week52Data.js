@@ -3,7 +3,7 @@ export const REPORT_META = {
   docNo: "08512/BB/HT-2026",
   issueDate: "27/12/2026",
   period: "Tuần 52 (21/12/2026 – 26/12/2026)",
-  nextOrder: "Lệnh sản xuất Tuần 53 (28/12/2026 – 02/01/2026)",
+  nextOrder: "Lệnh sản xuất Tuần 53 (28/12/2026 – 02/01/2027)",
   address: "244/29 Huỳnh Văn Bánh, Phường Phú Nhuận, TP.HCM",
   site: "Lô B3, KXL chất thải tập trung Tóc Tiên, Châu Pha, Phú Mỹ, TP.HCM",
 };
@@ -312,6 +312,30 @@ export const INITIAL_TASKS = {
       note: "Đã mua gạch",
     },
   ],
+};
+
+const cloneSection = (list, weekTag) =>
+  list.map((item) => ({
+    ...item,
+    id: `${weekTag}-${item.id}`,
+    progress: weekTag === "2026-W53" ? 0 : item.progress,
+    note:
+      weekTag === "2026-W53"
+        ? `Kế hoạch chuyển tiếp từ Tuần 52 (${item.note})`
+        : item.note,
+  }));
+
+export const TASKS_BY_WEEK = {
+  "2026-W52": {
+    warehouse: cloneSection(INITIAL_TASKS.warehouse, "2026-W52"),
+    production: cloneSection(INITIAL_TASKS.production, "2026-W52"),
+    construction: cloneSection(INITIAL_TASKS.construction, "2026-W52"),
+  },
+  "2026-W53": {
+    warehouse: cloneSection(INITIAL_TASKS.warehouse, "2026-W53"),
+    production: cloneSection(INITIAL_TASKS.production, "2026-W53"),
+    construction: cloneSection(INITIAL_TASKS.construction, "2026-W53"),
+  },
 };
 
 export const INVENTORY_SUMMARY = [
